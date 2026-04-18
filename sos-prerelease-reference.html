@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secrets of Strixhaven — Prerelease Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a22;
+    --border: #2a2f3d;
+    --gold: #c9a84c;
+    --gold-dim: #7a6330;
+    --text: #e8dfc8;
+    --text-dim: #8a8270;
+    --w: #f0e8c8;   --w-bg: #28261e;  --w-glow: #e8d98a;
+    --u: #a0c8f0;   --u-bg: #182030;  --u-glow: #5ab0ff;
+    --b: #c8a0d8;   --b-bg: #1a1428;  --b-glow: #a060d0;
+    --r: #f08060;   --r-bg: #281a14;  --r-glow: #ff6030;
+    --g: #70c888;   --g-bg: #142014;  --g-glow: #40b860;
+    --m: #d4b860;   --m-bg: #201c10;  --m-glow: #c8a840;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    min-height: 100vh;
+    padding: 20px 14px 48px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(600px 500px at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%),
+      radial-gradient(400px 400px at 10% 80%, rgba(160,96,208,0.03) 0%, transparent 70%),
+      radial-gradient(400px 400px at 90% 60%, rgba(90,176,255,0.03) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .page-wrap { position: relative; z-index: 1; max-width: 1640px; margin: 0 auto; }
+
+  header {
+    text-align: center;
+    padding: 14px 0 28px;
+    border-bottom: 1px solid var(--gold-dim);
+    margin-bottom: 32px;
+  }
+  header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.3rem, 4vw, 2.6rem);
+    font-weight: 900; letter-spacing: 0.08em;
+    color: var(--gold); text-shadow: 0 0 30px rgba(201,168,76,0.35);
+  }
+  header p {
+    color: var(--text-dim); font-style: italic;
+    font-size: 0.95rem; margin-top: 5px; letter-spacing: 0.04em;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.95rem, 2.5vw, 1.5rem);
+    font-weight: 700; color: var(--gold);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin: 36px 0 18px; padding-bottom: 9px;
+    border-bottom: 1px solid var(--gold-dim);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--gold); transform: rotate(45deg); flex-shrink: 0;
+  }
+  .section-badge {
+    font-size: 0.62em; padding: 2px 10px;
+    border-radius: 2px; font-weight: 700; letter-spacing: 0.12em;
+  }
+  .badge-common   { background: #2a2820; color: #c8b870; border: 1px solid #5a5030; }
+  .badge-uncommon { background: #1e2030; color: #a0b8d8; border: 1px solid #405070; }
+  .badge-rare     { background: #201830; color: #c8a0d8; border: 1px solid #604080; }
+
+  .color-section { margin-bottom: 22px; }
+  .color-label {
+    font-family: 'Cinzel', serif; font-size: 0.82rem;
+    font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 4px 12px 4px 10px; border-radius: 3px;
+    display: inline-flex; align-items: center; gap: 7px; margin-bottom: 9px;
+  }
+  .color-w { background: var(--w-bg); color: var(--w); border-left: 3px solid var(--w-glow); }
+  .color-u { background: var(--u-bg); color: var(--u); border-left: 3px solid var(--u-glow); }
+  .color-b { background: var(--b-bg); color: var(--b); border-left: 3px solid var(--b-glow); }
+  .color-r { background: var(--r-bg); color: var(--r); border-left: 3px solid var(--r-glow); }
+  .color-g { background: var(--g-bg); color: var(--g); border-left: 3px solid var(--g-glow); }
+  .color-m { background: var(--m-bg); color: var(--m); border-left: 3px solid var(--m-glow); }
+
+  .card-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+
+  .card-wrap {
+    position: relative; width: 126px; flex-shrink: 0;
+    cursor: pointer; transition: transform 0.14s ease;
+  }
+  .card-wrap:hover { transform: translateY(-5px) scale(1.05); z-index: 20; }
+
+  .card-wrap img {
+    width: 100%; border-radius: 8px; display: block;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.65);
+    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--surface); min-height: 176px; object-fit: cover;
+  }
+
+  .glow-w:hover img { box-shadow: 0 6px 22px rgba(232,217,138,0.4); }
+  .glow-u:hover img { box-shadow: 0 6px 22px rgba(90,176,255,0.4); }
+  .glow-b:hover img { box-shadow: 0 6px 22px rgba(160,96,208,0.4); }
+  .glow-r:hover img { box-shadow: 0 6px 22px rgba(255,96,48,0.4); }
+  .glow-g:hover img { box-shadow: 0 6px 22px rgba(64,184,96,0.4); }
+  .glow-m:hover img { box-shadow: 0 6px 22px rgba(200,168,64,0.4); }
+
+  .card-badge {
+    position: absolute; top: 4px; left: 4px;
+    font-family: 'Cinzel', serif; font-size: 0.58rem; font-weight: 700;
+    padding: 2px 5px; border-radius: 3px;
+    letter-spacing: 0.04em; pointer-events: none;
+  }
+  .b-rank  { background: rgba(0,0,0,0.72); color: var(--gold); }
+  .b-bomb  { background: rgba(150,40,210,0.88); color: #f0d8ff; }
+  .b-great { background: rgba(30,90,190,0.85); color: #c8e0ff; }
+
+  .card-name {
+    font-size: 0.59rem; text-align: center; color: var(--text-dim);
+    margin-top: 4px; padding: 0 2px; line-height: 1.2; letter-spacing: 0.01em;
+  }
+
+  footer {
+    text-align: center; margin-top: 44px; color: var(--text-dim);
+    font-size: 0.75rem; font-style: italic;
+    border-top: 1px solid var(--border); padding-top: 14px;
+  }
+
+  @media (max-width: 560px) {
+    .card-wrap { width: 96px; }
+    .card-wrap img { min-height: 134px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<header>
+  <h1>✦ Secrets of Strixhaven ✦</h1>
+  <p>Prerelease Quick Reference — Top Commons · Strong Uncommons · Rare Bombs &amp; Greats</p>
+</header>
+
+<div class="section-title">Top Commons <span class="section-badge badge-common">COMMON</span></div>
+<div class="color-section"><div class="color-label color-w">☀ White</div><div class="card-grid" id="tc-w"></div></div>
+<div class="color-section"><div class="color-label color-u">💧 Blue</div><div class="card-grid" id="tc-u"></div></div>
+<div class="color-section"><div class="color-label color-b">💀 Black</div><div class="card-grid" id="tc-b"></div></div>
+<div class="color-section"><div class="color-label color-r">🔥 Red</div><div class="card-grid" id="tc-r"></div></div>
+<div class="color-section"><div class="color-label color-g">🌿 Green</div><div class="card-grid" id="tc-g"></div></div>
+<div class="color-section"><div class="color-label color-m">✦ Multicolor</div><div class="card-grid" id="tc-m"></div></div>
+
+<div class="section-title">Strong Uncommons <span class="section-badge badge-uncommon">UNCOMMON</span></div>
+<div class="color-section"><div class="color-label color-w">☀ White</div><div class="card-grid" id="su-w"></div></div>
+<div class="color-section"><div class="color-label color-u">💧 Blue</div><div class="card-grid" id="su-u"></div></div>
+<div class="color-section"><div class="color-label color-b">💀 Black</div><div class="card-grid" id="su-b"></div></div>
+<div class="color-section"><div class="color-label color-r">🔥 Red</div><div class="card-grid" id="su-r"></div></div>
+<div class="color-section"><div class="color-label color-g">🌿 Green</div><div class="card-grid" id="su-g"></div></div>
+<div class="color-section"><div class="color-label color-m">✦ Multicolor</div><div class="card-grid" id="su-m"></div></div>
+
+<div class="section-title">Rare Review — Bomb &amp; Great <span class="section-badge badge-rare">RARE / MYTHIC</span></div>
+<div class="color-section"><div class="color-label color-w">☀ White</div><div class="card-grid" id="rr-w"></div></div>
+<div class="color-section"><div class="color-label color-u">💧 Blue</div><div class="card-grid" id="rr-u"></div></div>
+<div class="color-section"><div class="color-label color-b">💀 Black</div><div class="card-grid" id="rr-b"></div></div>
+<div class="color-section"><div class="color-label color-r">🔥 Red</div><div class="card-grid" id="rr-r"></div></div>
+<div class="color-section"><div class="color-label color-g">🌿 Green</div><div class="card-grid" id="rr-g"></div></div>
+<div class="color-section"><div class="color-label color-m">✦ Multicolor</div><div class="card-grid" id="rr-m"></div></div>
+
+<footer>Sources: draftsim.com/mtg-sos-sealed-guide/ · Color verified via Scryfall mana costs · Card images © Wizards of the Coast</footer>
+</div>
+
+<script>
+const B="https://draftsim.com/wp-content/uploads/mtg-card-DB/cards/";
+
+// Card data — colors verified from Scryfall mana cost for each card
+const DATA={
+ // ── TOP COMMONS ──
+ "tc-w":[
+  {n:"Elite Interceptor",   i:"2/9/2970683e-e69c-42cb-a067-34abd56fb42b",t:"rank",b:"#1"},
+  {n:"Eager Glyphmage",     i:"b/f/bf736de9-9bc4-49df-ae60-672ed4f83f32",t:"rank",b:"#2"},
+  {n:"Interjection",        i:"0/5/0534cff6-299c-4155-b318-eb7581989e8a",t:"rank",b:"#3"},
+  {n:"Owlin Historian",     i:"5/f/5fe99be0-e1ec-485e-82f8-02eba7b82441",t:"rank",b:"#4"},
+ ],
+ "tc-u":[
+  {n:"Essence Scatter",     i:"3/2/32840097-0531-4c43-b6a8-e76c17420b04",t:"rank",b:"#1"},
+  {n:"Quick Study",         i:"2/d/2d4f0bc7-da7c-4749-a24c-b01f3eb5860c",t:"rank",b:"#2"},
+  {n:"Deluge Virtuoso",     i:"2/e/2e3b16ed-8727-48fd-8b1f-c0cbd329385e",t:"rank",b:"#3"},
+  {n:"Textbook Tabulator",  i:"5/6/56f54fee-b48d-4582-8982-ca4c7b8ef553",t:"rank",b:"#4"},
+ ],
+ "tc-b":[
+  {n:"Last Gasp",           i:"d/a/da5f3729-6ec7-4482-90cb-83b973edeae4",t:"rank",b:"#1"},
+  {n:"Wander Off",          i:"3/d/3d409512-50b9-4a38-91b0-19ba25227992",t:"rank",b:"#2"},
+  {n:"Burrog Banemaker",    i:"3/e/3e4f9d23-1a17-4188-ac91-f8ddea46a1c4",t:"rank",b:"#3"},
+  {n:"Sneering Shadewriter",i:"4/b/4b4c120e-abe9-4f11-a7e4-bc3f723da4b2",t:"rank",b:"#4"},
+ ],
+ "tc-r":[
+  {n:"Unsubtle Mockery",    i:"2/b/2b7cb1a3-761e-470e-a164-6e29dd9448cd",t:"rank",b:"#1"},
+  {n:"Goblin Glasswright",  i:"c/8/c85c5f06-dd31-4e2c-97be-2f64d65069ea",t:"rank",b:"#2"},
+  {n:"Zealous Lorecaster",  i:"3/6/36ab2130-9f21-4d30-873a-aa72d3d15fa8",t:"rank",b:"#3"},
+  {n:"Rubble Rouser",       i:"a/f/afe61957-a9bb-42b0-98e8-b5fa418cbaff",t:"rank",b:"#4"},
+ ],
+ "tc-g":[
+  {n:"Studious First-Year", i:"2/4/24f888dd-785c-4089-a89c-03f9080130ed",t:"rank",b:"#1"},
+  {n:"Noxious Newt",        i:"3/a/3a028306-c5d7-4f8f-b6f4-0d103fd47000",t:"rank",b:"#2"},
+  {n:"Burrog Barrage",      i:"9/5/95d5b0a8-2b66-418e-9e5e-ecf7b304c31e",t:"rank",b:"#3"},
+  {n:"Tenured Concocter",   i:"3/7/376c8b7d-1c90-47e1-bd01-e4c67f3fc4fc",t:"rank",b:"#4"},
+ ],
+ "tc-m":[
+  {n:"Embrace the Paradox", i:"c/0/c0cf5e0f-3668-46f2-850d-d91a538e8ead",t:"rank",b:"#1"},
+  {n:"Grapple with Death",  i:"6/2/62842fb4-8bd3-4d80-b4f9-5bc3c5cebd3a",t:"rank",b:"#2"},
+  {n:"Pursue the Past",     i:"4/5/4584d5f7-b1f1-4c8e-80c5-ad35e44a968e",t:"rank",b:"#3"},
+  {n:"Elemental Mascot",    i:"c/5/c507eb1c-48e9-4d28-bb2d-71f2a9df9ab0",t:"rank",b:"#4"},
+  {n:"Render Speechless",   i:"2/5/25bbb1c7-14e8-444f-ab98-e95f50927460",t:"rank",b:"#5"},
+ ],
+
+ // ── STRONG UNCOMMONS (colors verified from Scryfall) ──
+ // #1 Inkshape Demonstrator = W (Silverquill)
+ // #2 Quill-Blade Laureate  = W
+ // #3 Campus Composer       = U
+ // #4 Flow State            = U
+ // #5 Matterbending Mage    = U
+ // #6 Muse Seeker           = U  ({1}{U})  ← corrected
+ // #7 End of the Hunt       = B  ({1}{B})  ← corrected
+ // #8 Foolish Fate          = B
+ // #9 Lecturing Scornmage   = B
+ // #10 Archaic's Agony      = R
+ // #11 Artistic Process     = R
+ // #12 Impractical Joke     = R
+ // #13 Environmental Scientist = G
+ // #14 Pestbrood Sloth      = G
+ // #15 Snarl Song           = G
+ "su-w":[
+  {n:"Inkshape Demonstrator",i:"b/c/bcfac992-9984-4529-b9ff-a42d58832b34",t:"rank",b:"#1"},
+  {n:"Quill-Blade Laureate", i:"6/2/62a47835-5719-48c4-a740-a0c5f00dce11",t:"rank",b:"#2"},
+ ],
+ "su-u":[
+  {n:"Campus Composer",      i:"f/a/fac8ac39-ecb4-4142-bf37-131c65660a9b",t:"rank",b:"#3"},
+  {n:"Flow State",           i:null,t:"rank",b:"#4"},
+  {n:"Matterbending Mage",   i:null,t:"rank",b:"#5"},
+  {n:"Muse Seeker",          i:"7/1/71cb4a6b-b500-4b28-bcdb-ec4188242f39",t:"rank",b:"#6"},
+ ],
+ "su-b":[
+  {n:"End of the Hunt",      i:null,t:"rank",b:"#7"},
+  {n:"Foolish Fate",         i:null,t:"rank",b:"#8"},
+  {n:"Lecturing Scornmage",  i:null,t:"rank",b:"#9"},
+ ],
+ "su-r":[
+  {n:"Archaic's Agony",      i:null,t:"rank",b:"#10"},
+  {n:"Artistic Process",     i:null,t:"rank",b:"#11"},
+  {n:"Impractical Joke",     i:null,t:"rank",b:"#12"},
+ ],
+ "su-g":[
+  {n:"Environmental Scientist",i:"f/2/f2bf6b36-43e4-49d9-98b2-cbb4304c248b",t:"rank",b:"#13"},
+  {n:"Pestbrood Sloth",       i:null,t:"rank",b:"#14"},
+  {n:"Snarl Song",            i:null,t:"rank",b:"#15"},
+ ],
+ "su-m":[
+  {n:"Abigale, Poet Laureate",  i:"7/7/77285d12-e658-4eb3-ba13-ff202afab9c8",t:"rank",b:"#1"},
+  {n:"Scolding Administrator",  i:"6/9/69757177-aefa-44a6-81db-5ae9b5d2f117",t:"rank",b:"#2"},
+  {n:"Stirring Honormancer",    i:null,t:"rank",b:"#3"},
+  {n:"Sanar, Unfinished Genius",i:"1/7/173157aa-712d-44f2-89ba-dd2511a07f26",t:"rank",b:"#4"},
+  {n:"Spectacular Skywhale",    i:null,t:"rank",b:"#5"},
+  {n:"Stress Dream",            i:null,t:"rank",b:"#6"},
+  {n:"Lluwen, Exchange Student",i:"a/0/a0bcb638-c3c8-4973-9537-5c471f43f34f",t:"rank",b:"#7"},
+  {n:"Old-Growth Educator",     i:"e/b/eb7e858a-9b85-49b2-a379-ee656b64935a",t:"rank",b:"#8"},
+  {n:"Teacher's Pest",          i:null,t:"rank",b:"#9"},
+  {n:"Kirol, History Buff",     i:"6/7/676ba521-66e4-42cf-a315-70d03cb7334e",t:"rank",b:"#10"},
+  {n:"Practiced Scrollsmith",   i:null,t:"rank",b:"#11"},
+  {n:"Startled Relic Sloth",    i:null,t:"rank",b:"#12"},
+  {n:"Cuboid Colony",           i:"6/3/6384d135-7780-4d75-9e95-71bce506948e",t:"rank",b:"#13"},
+  {n:"Paradox Surveyor",        i:null,t:"rank",b:"#14"},
+  {n:"Proctor's Gaze",          i:"b/1/b127d543-0a90-4af6-9410-94d5cd30389e",t:"rank",b:"#15"},
+ ],
+
+ // ── RARE REVIEW — Bomb & Great (colors verified from Scryfall) ──
+ // WHITE (mono):
+ //   Practiced Offense        = {2}{W}     GREAT
+ //   Informed Inkwright       = {1}{W}     BOMB
+ //   Antiquities on the Loose = {1}{W}{W}  BOMB
+ //   Stirring Hopesinger      = {2}{W}     BOMB
+ "rr-w":[
+  {n:"Antiquities on the Loose", i:"6/8/68ee92cd-51af-4de5-bcc8-34d0bb2fd398", t:"bomb", b:"BOMB"},
+  {n:"Informed Inkwright",       i:"5/d/5defb2d1-d0fb-4e7f-a5c7-3df99fe675d6", t:"bomb", b:"BOMB"},
+  {n:"Stirring Hopesinger",      i:"2/1/21375667-b318-47f8-a482-9c8c2b5b14c0", t:"bomb", b:"BOMB"},
+  {n:"Emeritus of Truce",        i:"9/8/9869a753-5e41-4098-ab41-e75b4396ec50", t:"bomb", b:"BOMB"},
+  {n:"Practiced Offense",        i:null,                                       t:"great",b:"GREAT"},
+ ],
+ // BLUE (mono):
+ //   Jadzi, Steward of Fate = {2}{U}     GREAT
+ //   Pensive Professor      = {1}{U}{U}  BOMB
+ //   Skycoach Conductor     = {2}{U}     GREAT
+ "rr-u":[
+  {n:"Pensive Professor",        i:"6/6/66d47940-84f9-4479-8562-45e5148435d4", t:"bomb", b:"BOMB"},
+  {n:"Emeritus of Ideation",     i:"7/5/75961d36-acf6-425f-9698-0bf52af74f31", t:"bomb", b:"BOMB"},
+  {n:"Jadzi, Steward of Fate",   i:null,                                       t:"great",b:"GREAT"},
+  {n:"Skycoach Conductor",       i:null,                                       t:"great",b:"GREAT"},
+ ],
+ // BLACK (mono):
+ //   Moseo, Vein's New Dean = {2}{B}     BOMB
+ //   Tragedy Feaster        = {2}{B}{B}  BOMB
+ //   Scheming Silvertongue  = {1}{B}     GREAT
+ //   Ral Zarek, Guest Lecturer = {1}{B}{B} GREAT
+ //   Decorum Dissertation   = {3}{B}{B}  GREAT
+ "rr-b":[
+  {n:"Moseo, Vein's New Dean",   i:"6/8/6877180c-22a1-4c4d-9178-316f4c34661b", t:"bomb", b:"BOMB"},
+  {n:"Tragedy Feaster",          i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Emeritus of Woe",          i:"7/e/7eb9e83d-515d-4911-a06b-9982200277b2", t:"bomb", b:"BOMB"},
+  {n:"Scheming Silvertongue",    i:null,                                       t:"great",b:"GREAT"},
+  {n:"Ral Zarek, Guest Lecturer",i:null,                                       t:"great",b:"GREAT"},
+  {n:"Decorum Dissertation",     i:"f/4/f4ab2d9b-c73d-478d-aac7-4d3bb24296d2", t:"great",b:"GREAT"},
+  {n:"Withering Curse",          i:"5/0/50aaf618-dddb-4cbe-8231-d634b4498563", t:"great",b:"GREAT"},
+ ],
+ // RED (mono):
+ //   Magmablood Archaic   = {2/R}{2/R}{2/R}  GREAT (twobrid, mono-R)
+ //   Molten-Core Maestro  = {1}{R}            GREAT
+ //   Steal the Show       = {2}{R}            GREAT
+ //   Maelstrom Artisan    = {1}{R}{R}         GREAT
+ "rr-r":[
+  {n:"Magmablood Archaic",       i:null,                                       t:"great",b:"GREAT"},
+  {n:"Molten-Core Maestro",      i:null,                                       t:"great",b:"GREAT"},
+  {n:"Steal the Show",           i:null,                                       t:"great",b:"GREAT"},
+  {n:"Maelstrom Artisan",        i:null,                                       t:"great",b:"GREAT"},
+  {n:"Emeritus of Conflict",     i:"f/5/f58dba4f-1abb-47a3-a684-29c32bab95c0", t:"great",b:"GREAT"},
+ ],
+ // GREEN (mono):
+ //   Ambitious Augmenter  = {G}            GREAT
+ //   Slumbering Trudge    = {X}{G}         GREAT
+ //   Vastlands Scavenger  = G              BOMB
+ //   Wildgrowth Archaic   = {2/G}{2/G}     BOMB (twobrid, mono-G)
+ //   Germination Practicum= {3}{G}{G}      BOMB
+ //   Emeritus of Abundance= {3}{G}{G}      BOMB
+ "rr-g":[
+  {n:"Vastlands Scavenger",      i:"4/7/476b6a4d-cc05-4e98-8a45-a5c6582ec514", t:"bomb", b:"BOMB"},
+  {n:"Wildgrowth Archaic",       i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Germination Practicum",    i:"a/b/abe8332f-c76e-44e2-9427-d1228453abec", t:"bomb", b:"BOMB"},
+  {n:"Emeritus of Abundance",    i:"a/c/ac095763-6f4e-4d4e-9c99-414646368f8d", t:"bomb", b:"BOMB"},
+  {n:"Ambitious Augmenter",      i:null,                                       t:"great",b:"GREAT"},
+  {n:"Slumbering Trudge",        i:null,                                       t:"great",b:"GREAT"},
+ ],
+ // MULTICOLOR:
+ //  Mythic Emeritus (4 remain): Truce WU, Ideation UB, Woe BG(rare?), Conflict RW
+ //  Mythic Dragons (5): Silverquill WB, Prismari UR (Good not here), Witherbloom BG, Lorehold RW, Quandrix GU
+ //  Paradigm: only Germination is Bomb; others not Bomb/Great multi
+ //  Rares:
+ //   Moment of Reckoning        = {3}{W}{W}{B}{B}   BOMB
+ //   Hardened Academic          = {R}{W}            GREAT
+ //   Aziza, Mage Tower Captain  = {R}{W}            GREAT
+ //   Suspend Aggression         = {1}{R}{W}         GREAT
+ //   Ark of Hunger              = {2}{R}{W}         BOMB
+ //   Conciliator's Duelist      = {W}{W}{B}{B}      BOMB
+ //   Vicious Rivalry            = {2}{B}{G}         GREAT
+ //   Blech, Loafing Pest        = BG                GREAT
+ //   Cauldron of Essence        = {1}{B}{G}         BOMB
+ //   Withering Curse            = BG                GREAT
+ //   Colorstorm Stallion        = UR                GREAT
+ //   Splatter Technique         = {1}{U}{U}{R}{R}   BOMB
+ //   Traumatic Critique         = {X}{U}{R}         BOMB
+ //   Applied Geometry           = {2}{G}{U}         BOMB
+ //   Berta, Wise Extrapolator   = {2}{G}{U}         BOMB
+ //   Mind into Matter           = {X}{G}{U}         GREAT
+ //   Together as One            = {6} converge 5C   BOMB
+ //   Great Hall of the Biblioplex = land             GREAT
+ "rr-m":[
+  // Mythic Dragons
+  {n:"Silverquill, the Disputant", i:"1/7/1742c9cd-5ba0-4335-9999-acc7f9d4f73c",t:"bomb", b:"BOMB"},
+  {n:"Witherbloom, the Balancer",  i:"e/d/ed7b2361-97c6-49e2-bf0b-4770f4ffe2f0",t:"great",b:"GREAT"},
+  {n:"Lorehold, the Historian",    i:"7/1/71a6701f-40f1-43ef-bff5-a5907fd67cd6",t:"great",b:"GREAT"},
+  {n:"Quandrix, the Proof",        i:"0/1/015afe31-af3c-4c9b-9997-d7c33b915a33",t:"bomb", b:"BOMB"},
+  // Rares
+  {n:"Moment of Reckoning",        i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Hardened Academic",          i:null,                                       t:"great",b:"GREAT"},
+  {n:"Aziza, Mage Tower Captain",  i:"6/2/6261e89a-dbf1-481a-823e-6bb00be57195",t:"great",b:"GREAT"},
+  {n:"Suspend Aggression",         i:null,                                       t:"great",b:"GREAT"},
+  {n:"Ark of Hunger",              i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Conciliator's Duelist",      i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Vicious Rivalry",            i:null,                                       t:"great",b:"GREAT"},
+  {n:"Blech, Loafing Pest",        i:"f/5/f588fa50-7cc5-41ba-90df-2d252eb5c785",t:"great",b:"GREAT"},
+  {n:"Cauldron of Essence",        i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Colorstorm Stallion",        i:"f/5/f5b54d46-2caf-4d1b-8be1-dbd9e9dce058",t:"great",b:"GREAT"},
+  {n:"Splatter Technique",         i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Traumatic Critique",         i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Applied Geometry",           i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Berta, Wise Extrapolator",   i:"7/5/75f89c36-c81d-4580-9a5c-218fed0c5c9a",t:"bomb", b:"BOMB"},
+  {n:"Mind into Matter",           i:null,                                       t:"great",b:"GREAT"},
+  {n:"Together as One",            i:null,                                       t:"bomb", b:"BOMB"},
+  {n:"Great Hall of the Biblioplex",i:null,                                      t:"great",b:"GREAT"},
+ ],
+};
+
+const GLOW={
+ "tc-w":"glow-w","tc-u":"glow-u","tc-b":"glow-b","tc-r":"glow-r","tc-g":"glow-g","tc-m":"glow-m",
+ "su-w":"glow-w","su-u":"glow-u","su-b":"glow-b","su-r":"glow-r","su-g":"glow-g","su-m":"glow-m",
+ "rr-w":"glow-w","rr-u":"glow-u","rr-b":"glow-b","rr-r":"glow-r","rr-g":"glow-g","rr-m":"glow-m",
+};
+
+function ph(name){
+ const s=`<svg xmlns="http://www.w3.org/2000/svg" width="126" height="176" viewBox="0 0 126 176">
+  <rect width="126" height="176" rx="8" fill="#1a1d26" stroke="#2a2f3d" stroke-width="1.5"/>
+  <rect x="7" y="7" width="112" height="110" rx="5" fill="#0d0f14" stroke="#2a2f3d" stroke-width="1"/>
+  <text x="63" y="72" font-family="serif" font-size="26" fill="#2a2f3d" text-anchor="middle">✦</text>
+  <rect x="7" y="125" width="112" height="1" fill="#2a2f3d"/>
+  <foreignObject x="7" y="130" width="112" height="40">
+   <div xmlns="http://www.w3.org/1999/xhtml" style="font-family:Georgia,serif;font-size:9px;color:#5a5040;text-align:center;line-height:1.3;padding:1px 3px">${name}</div>
+  </foreignObject></svg>`;
+ return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+}
+
+async function scry(img,name){
+ try{
+  let r=await fetch(`https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(name)}&set=sos`);
+  if(r.ok){const d=await r.json();if(d.image_uris?.normal){img.src=d.image_uris.normal;return;}}
+  r=await fetch(`https://api.scryfall.com/cards/named?fuzzy=${encodeURIComponent(name)}`);
+  if(r.ok){const d=await r.json();if(d.image_uris?.normal){img.src=d.image_uris.normal;}}
+ }catch(_){}
+}
+
+function render(){
+ for(const[key,cards] of Object.entries(DATA)){
+  const el=document.getElementById(key);
+  if(!el) continue;
+  const glow=GLOW[key]||'';
+  for(const c of cards){
+   const wrap=document.createElement('div');
+   wrap.className=`card-wrap ${glow}`;
+
+   const img=document.createElement('img');
+   img.alt=c.n; img.loading='lazy';
+   if(c.i){
+    img.src=B+c.i+'.jpg';
+    img.onerror=()=>{img.onerror=null;img.src=ph(c.n);scry(img,c.n);};
+   } else {
+    img.src=ph(c.n); scry(img,c.n);
+   }
+
+   const badge=document.createElement('div');
+   badge.className=`card-badge b-${c.t}`;
+   badge.textContent=c.b;
+
+   const nm=document.createElement('div');
+   nm.className='card-name'; nm.textContent=c.n;
+
+   wrap.appendChild(img); wrap.appendChild(badge); wrap.appendChild(nm);
+   el.appendChild(wrap);
+  }
+ }
+}
+render();
+</script>
+</body>
+</html>
